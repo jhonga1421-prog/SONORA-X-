@@ -1,0 +1,26 @@
+name: Build SONORA X (Windows VST3)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build Windows VST3
+        run: cmake --build build --config Release --target SonoraX_VST3 --parallel
+
+      - name: Upload SONORA X VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: SONORA-X-Windows-VST3
+          path: build/SonoraX_artefacts/Release/VST3
